@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoTour - Best Tour Packages in India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Sticky Offer Banner */
+        .offer-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 8px 0;
+            text-align: center;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: sticky;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3498db;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .login-btn {
+            background-color: transparent;
+            color: #3498db;
+            border: 2px solid #3498db;
+        }
+        
+        .login-btn:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .register-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .register-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #555;
+            cursor: pointer;
+        }
+        
+        /* Slider Section */
+        .slider-container {
+            position: relative;
+            height: 600px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide1 {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/tajmahal/1920/600.jpg');
+        }
+        
+        .slide2 {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/goabeach/1920/600.jpg');
+        }
+        
+        .slide3 {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/kerala/1920/600.jpg');
+        }
+        
+        .slide-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .slide-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        .slider-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s;
+            animation-fill-mode: both;
+        }
+        
+        .slider-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Properties Section */
+        .properties-section {
+            padding: 80px 5%;
+            background-color: #f8f9fa;
+        }
+        
+        .properties-carousel {
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        
+        .properties-track {
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+        
+        .property-card {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 0 15px;
+            transition: transform 0.3s;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .property-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .property-card:hover .property-image img {
+            transform: scale(1.1);
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .property-info {
+            padding: 20px;
+        }
+        
+        .property-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .property-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .property-price .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .property-original-price {
+            font-size: 1rem;
+            color: #95a5a6;
+            text-decoration: line-through;
+        }
+        
+        .inquiry-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .inquiry-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-item i {
+            font-size: 1.2rem;
+            color: #3498db;
+            margin-right: 15px;
+            width: 30px;
+        }
+        
+        .contact-info-item p {
+            color: #555;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .contact-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+        
+        .contact-submit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Modal Form */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #555;
+        }
+        
+        .form-section {
+            display: block;
+        }
+        
+        .otp-section {
+            display: none;
+        }
+        
+        .offer-section {
+            display: none;
+            text-align: center;
+        }
+        
+        .otp-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .otp-input input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .offer-code {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #3498db;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-buttons {
+                display: none;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .property-card {
+                flex: 0 0 250px;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Offer Banner -->
+    <div class="offer-banner">
+        🎉 LIMITED TIME OFFER: Get ₹300 OFF on all packages! Use code: GOTOUR300 | Register Now & Save Big!
+    </div>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://picsum.photos/seed/gotourlogo/100/100.jpg" alt="GoTour Logo">
+            <div class="logo-text">GoTour</div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#properties">Packages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="https://holidays.gotourr.travel/login.php" class="auth-btn login-btn">Login</a>
+            <a href="https://holidays.gotourr.travel/signup.php" class="auth-btn register-btn">Register</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    
+    <!-- Slider Section -->
+    <section class="slider-container" id="home">
+        <div class="slide slide1 active">
+            <div class="slide-content">
+                <h1>Taj Mahal - Symbol of Love</h1>
+                <p>Visit Agra and experience Mughal architecture</p>
+                <a href="#properties" class="slider-btn">View Packages</a>
+            </div>
+        </div>
+        <div class="slide slide2">
+            <div class="slide-content">
+                <h1>Goa - Paradise of Beaches</h1>
+                <p>Enjoy beautiful beaches and romantic sunsets</p>
+                <a href="#properties" class="slider-btn">View Packages</a>
+            </div>
+        </div>
+        <div class="slide slide3">
+            <div class="slide-content">
+                <h1>Kerala - God's Own Country</h1>
+                <p>Green hills, serene waters and beautiful lakes</p>
+                <a href="#properties" class="slider-btn">View Packages</a>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>Dedicated to providing the best tour packages in India</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Your Journey, Our Responsibility</h3>
+                <p>GoTour has been providing travel and tourism services in India since 2010. Our mission is to connect you with India's culture, nature, and history.</p>
+                <p>Our experienced guides and well-designed tour packages make your journey memorable. We ensure that your trip is safe, comfortable, and enjoyable.</p>
+                <p>With 1 million+ satisfied customers and 50+ destinations, GoTour has become India's leading travel company.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://picsum.photos/seed/travelteam/600/400.jpg" alt="GoTour Team">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Properties Section -->
+    <section class="properties-section" id="properties">
+        <div class="section-title">
+            <h2>Our Popular Packages</h2>
+            <p>Specially designed packages with exclusive ₹300 discount!</p>
+        </div>
+        <div class="properties-carousel">
+            <div class="properties-track" id="propertiesTrack">
+                <!-- Properties will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have questions? We're here to help you plan your perfect trip</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>123, Travel Street, New Delhi, India</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone"></i>
+                    <p>+91 9876543210</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@gotour.com</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Mon-Sat: 9:00 AM - 7:00 PM</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-globe"></i>
+                    <p>www.gotour.com</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name *</label>
+                        <input type="text" id="contactName" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number *</label>
+                        <input type="tel" id="contactPhone" name="phone" placeholder="Enter your 10-digit phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="subject" placeholder="Enter message subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" name="message" placeholder="Tell us about your travel plans or questions..." required></textarea>
+                    </div>
+                    <button type="submit" class="contact-submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal Form -->
+    <div class="modal" id="inquiryModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Package Inquiry</h2>
+            
+            <div class="form-section" id="formSection">
+                <div class="form-group">
+                    <label for="propertyName">Package</label>
+                    <input type="text" id="propertyName" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" placeholder="Your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPhone">Phone Number</label>
+                    <input type="tel" id="userPhone" placeholder="Your 10-digit phone number" required>
+                </div>
+                <button class="submit-btn" id="submitBtn">Send OTP</button>
+            </div>
+            
+            <div class="otp-section" id="otpSection">
+                <p>Enter the 6-digit code sent to your phone</p>
+                <div class="otp-input">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                </div>
+                <button class="submit-btn" id="verifyBtn">Verify & Get Offer</button>
+            </div>
+            
+            <div class="offer-section" id="offerSection">
+                <h3>🎉 Congratulations! Your offer is activated</h3>
+                <p>You got a <strong>₹300 discount</strong></p>
+                <div class="offer-code">Offer Code: GOTOUR300</div>
+                <p>Use this code at the time of booking</p>
+                <button class="submit-btn" id="closeOfferBtn">Book Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About GoTour</h3>
+                <p>Leading company providing the best tour packages in India.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#properties">Packages</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Popular Destinations</h3>
+                <ul>
+                    <li><a href="#">Agra</a></li>
+                    <li><a href="#">Goa</a></li>
+                    <li><a href="#">Kerala</a></li>
+                    <li><a href="#">Rajasthan</a></li>
+                    <li><a href="#">Himachal</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123, Travel Street, New Delhi</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-envelope"></i> info@gotour.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 GoTour. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Properties data
+        const properties = [
+            { name: "Taj Mahal Tour", price: "₹5,999", originalPrice: "₹6,299", image: "tajmahal" },
+            { name: "Goa Beach Package", price: "₹8,999", originalPrice: "₹9,299", image: "goabeach" },
+            { name: "Kerala Backwater", price: "₹12,999", originalPrice: "₹13,299", image: "keralabackwater" },
+            { name: "Rajasthan Heritage", price: "₹10,999", originalPrice: "₹11,299", image: "rajasthan" },
+            { name: "Himalayan Trek", price: "₹15,999", originalPrice: "₹16,299", image: "himalaya" },
+            { name: "Varanasi Spiritual", price: "₹6,999", originalPrice: "₹7,299", image: "varanasi" },
+            { name: "Andaman Beach", price: "₹13,999", originalPrice: "₹14,299", image: "andaman" },
+            { name: "Ladakh Adventure", price: "₹18,999", originalPrice: "₹19,299", image: "ladakh" },
+            { name: "Darjeeling Hill", price: "₹9,999", originalPrice: "₹10,299", image: "darjeeling" },
+            { name: "Shimla Manali", price: "₹11,999", originalPrice: "₹12,299", image: "shimla" },
+            { name: "Jaipur Pink City", price: "₹7,999", originalPrice: "₹8,299", image: "jaipur" },
+            { name: "Mumbai Shopping", price: "₹8,999", originalPrice: "₹9,299", image: "mumbai" }
+        ];
+        
+        // Create property cards
+        const propertiesTrack = document.getElementById('propertiesTrack');
+        
+        // Create two sets of properties for continuous scrolling
+        for (let i = 0; i < 2; i++) {
+            properties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.innerHTML = `
+                    <div class="property-image">
+                        <img src="https://picsum.photos/seed/${property.image}/300/200.jpg" alt="${property.name}">
+                        <div class="property-badge">₹300 OFF</div>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-name">${property.name}</div>
+                        <div class="property-price">
+                            ${property.price}
+                            <span class="property-original-price">${property.originalPrice}</span>
+                        </div>
+                        <button class="inquiry-btn" data-property="${property.name}">Inquire Now</button>
+                    </div>
+                `;
+                propertiesTrack.appendChild(card);
+            });
+        }
+        
+        // Slider functionality
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance slides
+        setInterval(nextSlide, 5000);
+        
+        // Dot click event
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideIndex = parseInt(dot.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Modal functionality
+        const modal = document.getElementById('inquiryModal');
+        const closeModal = document.getElementById('closeModal');
+        const formSection = document.getElementById('formSection');
+        const otpSection = document.getElementById('otpSection');
+        const offerSection = document.getElementById('offerSection');
+        const propertyNameInput = document.getElementById('propertyName');
+        const submitBtn = document.getElementById('submitBtn');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const closeOfferBtn = document.getElementById('closeOfferBtn');
+        
+        // Inquiry button click event
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('inquiry-btn')) {
+                const propertyName = e.target.getAttribute('data-property');
+                propertyNameInput.value = propertyName;
+                modal.style.display = 'flex';
+                
+                // Reset form sections
+                formSection.style.display = 'block';
+                otpSection.style.display = 'none';
+                offerSection.style.display = 'none';
+                
+                // Clear form inputs
+                document.getElementById('userName').value = '';
+                document.getElementById('userEmail').value = '';
+                document.getElementById('userPhone').value = '';
+                
+                // Clear OTP inputs
+                document.querySelectorAll('.otp-digit').forEach(input => {
+                    input.value = '';
+                });
+            }
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        // Submit button click event
+        submitBtn.addEventListener('click', () => {
+            const userName = document.getElementById('userName').value;
+            const userEmail = document.getElementById('userEmail').value;
+            const userPhone = document.getElementById('userPhone').value;
+            
+            if (userName && userEmail && userPhone && userPhone.length === 10) {
+                // Simulate sending OTP
+                formSection.style.display = 'none';
+                otpSection.style.display = 'block';
+                
+                // Focus on first OTP input
+                document.querySelector('.otp-digit').focus();
+            } else {
+                alert('Please fill all fields correctly');
+            }
+        });
+        
+        // OTP input auto-focus
+        const otpInputs = document.querySelectorAll('.otp-digit');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+        
+        // Verify button click event
+        verifyBtn.addEventListener('click', () => {
+            let otpValue = '';
+            otpInputs.forEach(input => {
+                otpValue += input.value;
+            });
+            
+            if (otpValue.length === 6) {
+                // Simulate OTP verification
+                otpSection.style.display = 'none';
+                offerSection.style.display = 'block';
+            } else {
+                alert('Please enter all 6 digits');
+            }
+        });
+        
+        // Close offer button - Redirect to holidays.gotourr.travel
+        closeOfferBtn.addEventListener('click', () => {
+            window.location.href = 'https://holidays.gotourr.travel/';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Handle contact form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value
+            };
+            
+            // Show success message
+            alert(`Thank you ${formData.name}! Your message has been sent successfully. We will contact you soon.`);
+            
+            // Clear form
+            document.getElementById('contactForm').reset();
+            
+            // Log form data (in real application, this would be sent to server)
+            console.log('Contact Form Data:', formData);
+        });
+    </script>
+</body>
+</html>
